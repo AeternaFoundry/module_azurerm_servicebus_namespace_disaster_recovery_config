@@ -7,6 +7,11 @@ Required:
     - primary_namespace_id
 Optional:
     - alias_authorization_rule_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +19,12 @@ EOT
     partner_namespace_id        = string
     primary_namespace_id        = string
     alias_authorization_rule_id = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
